@@ -4,7 +4,7 @@
   --muted: #91a69a;
   --mint: #b7f47b;
   --line: rgba(209, 240, 198, .15);
-  --panel: rgba(7, 24, 25, .92);
+  --panel: rgba(10, 28, 29, 0.92);
 }
 * { box-sizing: border-box; }
 html, body { min-width: 320px; min-height: 100%; margin: 0; background: #061718; color: var(--ink); font-family: "Manrope", "Segoe UI", sans-serif; }
