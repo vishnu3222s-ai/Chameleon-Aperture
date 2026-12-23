@@ -319,12 +319,13 @@ export class Renderer {
   drawPredators(ctx, game) {
     for (const eye of game.predators.eyes) {
       const glow = 0.12 + eye.threat * 0.55 + Math.sin(this.time * 2 + eye.phase) * 0.07;
+      const eyeColor = eye.deflected ? "#b7f47b" : "#f76c54";
       ctx.save();
       ctx.translate(eye.x, eye.y);
       ctx.globalAlpha = 0.22 + glow * 0.8;
       ctx.shadowBlur = 18 + eye.threat * 30;
-      ctx.shadowColor = "#ff574b";
-      ctx.fillStyle = "#f76c54";
+      ctx.shadowColor = eyeColor;
+      ctx.fillStyle = eyeColor;
       ctx.beginPath();
       ctx.ellipse(0, 0, 18 + eye.threat * 7, 8 + Math.sin(this.time * 2 + eye.phase) * 2, 0, 0, Math.PI * 2);
       ctx.fill();
