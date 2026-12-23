@@ -3,7 +3,7 @@ import { Rail } from "./rail.js";
 import { ApertureNode } from "./aperture.js";
 import { Silhouette } from "./silhouette.js";
 import { Lighting } from "./lighting.js";
-import { railConflict, moveNode, placeNode } from "./collision.js";
+import { railConflict, moveNode, placeNode, nodesWouldConflict } from "./collision.js";
 import { PredatorManager } from "./predators.js";
 import { ParticleSystem } from "./particles.js";
 import { AudioManager } from "./audio.js";
@@ -95,12 +95,7 @@ export class Game {
   shiftPigment(direction) {
     const node = this.selectedNode;
     const nextCharge = (node.charge + direction + PALETTE.length) % PALETTE.length;
-    const blocked = this.nodes.some((other) =>
-      other !== node &&
-      other.railIndex === node.railIndex &&
-      other.charge === nextCharge &&
-      Math.abs(other.t - node.t) * node.rail.length < 48
-    );
+    const blocked = nodesWouldConflict(node, node.t, this.nodes, nextCharge);
     if (blocked) {
       this.railBlockedTimer = 0.8;
       this.audio.play("error");

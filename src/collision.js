@@ -1,12 +1,20 @@
 const NODE_CLEARANCE = 48;
 
-export function railConflict(node, candidateT, nodes) {
+export function nodesWouldConflict(node, candidateT, nodes, candidateCharge = node.charge) {
   const candidateDistance = candidateT * node.rail.length;
+  const candidatePosition = node.rail.at(candidateT);
   for (const other of nodes) {
-    if (other === node || other.railIndex !== node.railIndex || other.charge !== node.charge) continue;
-    if (Math.abs(candidateDistance - other.t * node.rail.length) < NODE_CLEARANCE) return true;
+    if (other === node || other.charge !== candidateCharge) continue;
+    const sameRailOverlap = other.railIndex === node.railIndex &&
+      Math.abs(candidateDistance - other.t * node.rail.length) < NODE_CLEARANCE;
+    const physicallyTouching = Math.hypot(candidatePosition.x - other.position.x, candidatePosition.y - other.position.y) < NODE_CLEARANCE;
+    if (sameRailOverlap || physicallyTouching) return true;
   }
   return false;
+}
+
+export function railConflict(node, candidateT, nodes) {
+  return nodesWouldConflict(node, candidateT, nodes);
 }
 
 export function moveNode(node, deltaPixels, nodes) {
