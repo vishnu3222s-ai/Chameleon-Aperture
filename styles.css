@@ -17,7 +17,7 @@ button { color: inherit; }
 .brand b { color: var(--mint); font-weight:700; }
 .brand-mark { display:grid; place-items:center; width:27px; height:27px; border:1px solid rgba(183,244,123,.7); border-radius:50%; color:var(--mint); font-size:17px; }
 .top-note, .sound-toggle, .eyebrow, .menu-bottom, .art-caption, .footer, .hud-kicker, .hud-hints, .button, .guide-key { font-family:"DM Mono", monospace; letter-spacing:.09em; }
-.top-note { color:#91a69a; font-size:9px; }
+.top-note { color:#90ad9d; font-size:9px; }
 .live-dot { display:inline-block; width:6px; height:6px; margin-right:9px; border-radius:50%; background:var(--mint); box-shadow:0 0 10px var(--mint); }
 .sound-toggle { padding:8px 0 8px 12px; border:0; background:transparent; color:var(--muted); font-size:9px; cursor:pointer; }
 .sound-toggle span { color:var(--mint); margin-left:8px; }
