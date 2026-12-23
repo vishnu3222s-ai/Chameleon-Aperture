@@ -44,6 +44,9 @@ export class Game {
     this.predators = new PredatorManager(level.eyes, level.predators);
     this.particles = new ParticleSystem();
     this.elapsed = 0;
+    this.railBlockedTimer = 0;
+    this.controls.keys.clear();
+    this.controls.moveSoundCooldown = 0;
     this.player.select(0, this.nodes.length);
     this.setState("playing");
     this.updateHud();
@@ -57,7 +60,8 @@ export class Game {
     const shouldShowOverlay = ["menu", "levels", "tutorial", "pause", "won", "lost"].includes(state);
     overlay.classList.toggle("visible", shouldShowOverlay);
     hud.classList.toggle("visible", state === "playing");
-    screens.forEach((screen) => screen.classList.toggle("active", screen.dataset.screen === state));
+    const activeScreen = state === "won" || state === "lost" ? "result" : state;
+    screens.forEach((screen) => screen.classList.toggle("active", screen.dataset.screen === activeScreen));
     if (state === "won") this.showResult(true);
     if (state === "lost") this.showResult(false);
     this.updateHud();
