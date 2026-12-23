@@ -35,7 +35,7 @@ export class HUD {
       const pigment = PALETTE[selected.charge];
       this.elements.pigment.innerHTML = `<i class="pigment-dot" style="background:${pigment.color};box-shadow:0 0 8px ${pigment.glow}"></i> ${pigment.name}`;
       this.elements.focus.textContent = `${selected.focus < 115 ? "NEAR" : selected.focus > 205 ? "FAR" : "MID"} · ${Math.round(selected.focus)}`;
-      const conflict = game.hasConflict(selected);
+      const conflict = game.railBlockedTimer > 0 || game.hasConflict(selected);
       this.elements.rail.textContent = conflict ? "BLOCKED" : "CLEAR";
       this.elements.rail.style.color = conflict ? "#ff927f" : "#b7f47b";
     }

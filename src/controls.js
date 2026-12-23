@@ -3,6 +3,7 @@ export class PlayerControls {
     this.game = game;
     this.canvas = canvas;
     this.keys = new Set();
+    this.moveSoundCooldown = 0;
     window.addEventListener("keydown", (event) => this.onKeyDown(event));
     window.addEventListener("keyup", (event) => this.keys.delete(event.key.toLowerCase()));
     canvas.addEventListener("pointerdown", (event) => this.onPointerDown(event));
@@ -34,12 +35,16 @@ export class PlayerControls {
 
   update(dt) {
     if (this.game.state !== "playing") return;
+    this.moveSoundCooldown = Math.max(0, this.moveSoundCooldown - dt);
     const node = this.game.selectedNode;
     if (!node) return;
     const direction = Number(this.keys.has("d") || this.keys.has("arrowright")) - Number(this.keys.has("a") || this.keys.has("arrowleft"));
     if (direction) {
       const moved = this.game.moveSelected(direction * dt * (this.game.levelIndex ? 210 : 165));
-      if (moved) this.game.audio.play("move");
+      if (moved && this.moveSoundCooldown <= 0) {
+        this.game.audio.play("move");
+        this.moveSoundCooldown = 0.16;
+      }
     }
     const rotate = Number(this.keys.has("c")) - Number(this.keys.has("z"));
     if (rotate) node.rotate(rotate * dt * 1.7);

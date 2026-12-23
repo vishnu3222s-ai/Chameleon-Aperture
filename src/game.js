@@ -1,4 +1,4 @@
-import { LEVELS } from "./levels.js";
+import { LEVELS, PALETTE } from "./levels.js";
 import { Rail } from "./rail.js";
 import { ApertureNode } from "./aperture.js";
 import { Silhouette } from "./silhouette.js";
@@ -25,6 +25,7 @@ export class Game {
     this.state = "menu";
     this.elapsed = 0;
     this.lastTime = 0;
+    this.railBlockedTimer = 0;
     this.frame = this.frame.bind(this);
     this.setState("menu");
     requestAnimationFrame(this.frame);
@@ -79,14 +80,17 @@ export class Game {
 
   moveSelected(distance) {
     const moved = moveNode(this.selectedNode, distance, this.nodes);
-    if (!moved) this.audio.play("error");
+    if (!moved) {
+      this.railBlockedTimer = 0.8;
+      this.audio.play("error");
+    }
     this.updateHud();
     return moved;
   }
 
   shiftPigment(direction) {
     const node = this.selectedNode;
-    const nextCharge = (node.charge + direction + 5) % 5;
+    const nextCharge = (node.charge + direction + PALETTE.length) % PALETTE.length;
     const blocked = this.nodes.some((other) =>
       other !== node &&
       other.railIndex === node.railIndex &&
@@ -94,6 +98,7 @@ export class Game {
       Math.abs(other.t - node.t) * node.rail.length < 48
     );
     if (blocked) {
+      this.railBlockedTimer = 0.8;
       this.audio.play("error");
       return false;
     }
@@ -105,8 +110,10 @@ export class Game {
 
   placeSelected(t) {
     const placed = placeNode(this.selectedNode, t, this.nodes);
-    if (!placed) this.audio.play("error");
-    else this.audio.play("move");
+    if (!placed) {
+      this.railBlockedTimer = 0.8;
+      this.audio.play("error");
+    } else this.audio.play("move");
     this.updateHud();
   }
 
@@ -159,6 +166,7 @@ export class Game {
       return;
     }
     this.elapsed += dt;
+    this.railBlockedTimer = Math.max(0, this.railBlockedTimer - dt);
     this.controls.update(dt);
     this.lighting.update(dt);
     this.targets.forEach((target) => target.update(dt, this.levelIndex ? 1.35 : 0.8));

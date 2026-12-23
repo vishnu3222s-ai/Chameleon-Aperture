@@ -12,7 +12,7 @@ You can also serve the folder with any static HTTP server. The game uses native 
 
 ## How to play
 
-Choose **Chromatic Jungle Tutorial** for a forgiving first expedition, or **Predator's Chromatic Challenge** for faster silhouettes, more rails and active camouflage eyes. Capture every silhouette before the canopy light fades. Match its pigment, point an aperture at it, and adjust focus until it resolves into a sharp image. In the challenge, keep moving to stop the eyes overwhelming the stage.
+Choose **Chromatic Jungle Tutorial** for a forgiving first expedition, or **Predator's Chromatic Challenge** for faster silhouettes, more rails and active camouflage eyes. Capture every silhouette before the canopy light fades. Match its pigment, point an aperture at it, and adjust focus until it resolves into a sharp image. In the challenge, aim an aperture beam at an eye to repel it, and keep moving so the eyes do not overwhelm the stage.
 
 | Input | Action |
 | --- | --- |
