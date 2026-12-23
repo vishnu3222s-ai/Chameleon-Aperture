@@ -31,7 +31,6 @@ export class PredatorManager {
       if (target) {
         const dx = target.position.x - eye.x;
         const dy = target.position.y - eye.y;
-        const angle = Math.atan2(dy, dx);
         eye.deflected = nodes.some((node) => {
           const beamX = eye.x - node.position.x;
           const beamY = eye.y - node.position.y;
