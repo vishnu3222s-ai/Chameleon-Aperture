@@ -84,6 +84,25 @@ export class Game {
     return moved;
   }
 
+  shiftPigment(direction) {
+    const node = this.selectedNode;
+    const nextCharge = (node.charge + direction + 5) % 5;
+    const blocked = this.nodes.some((other) =>
+      other !== node &&
+      other.railIndex === node.railIndex &&
+      other.charge === nextCharge &&
+      Math.abs(other.t - node.t) * node.rail.length < 48
+    );
+    if (blocked) {
+      this.audio.play("error");
+      return false;
+    }
+    node.shiftPigment(direction);
+    this.audio.play("shift");
+    this.updateHud();
+    return true;
+  }
+
   placeSelected(t) {
     const placed = placeNode(this.selectedNode, t, this.nodes);
     if (!placed) this.audio.play("error");

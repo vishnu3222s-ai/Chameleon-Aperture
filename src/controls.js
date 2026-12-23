@@ -24,9 +24,7 @@ export class PlayerControls {
     const node = this.game.selectedNode;
     if (!node) return;
     if (key === "q" || key === "e") {
-      node.shiftPigment(key === "q" ? -1 : 1);
-      this.game.audio.play("shift");
-      this.game.updateHud();
+      this.game.shiftPigment(key === "q" ? -1 : 1);
     }
     if (key === "w" || key === "arrowup") node.adjustFocus(-9);
     if (key === "s" || key === "arrowdown") node.adjustFocus(9);

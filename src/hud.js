@@ -27,7 +27,7 @@ export class HUD {
     this.elements.captured.textContent = captured;
     this.elements.total.textContent = level.required;
     this.elements.progress.style.width = `${(captured / level.required) * 100}%`;
-    this.elements.timer.textContent = `00:${String(seconds).padStart(2, "0")}`;
+    this.elements.timer.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
     this.elements.light.style.width = `${game.lighting.intensity * 100}%`;
     this.elements.light.style.background = game.lighting.intensity < 0.24 ? "#ff725d" : "#dbf27c";
     if (selected) {
